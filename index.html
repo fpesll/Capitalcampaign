@@ -58,13 +58,6 @@
     text-transform:uppercase; color:var(--gold); font-weight:700;
   }
 
-  /* ---- notice bar ---- */
-  .notice{
-    background:var(--surface-2); color:var(--text-muted);
-    font-size:13px; text-align:center; padding:10px 16px;
-    border-bottom:1px solid var(--border);
-  }
-  .notice strong{ color:var(--text); }
 
   /* ---- nav ---- */
   header.site{
@@ -155,8 +148,20 @@
     padding:clamp(16px,2.2vw,26px) 20px clamp(20px,2.6vw,30px);
     display:flex; flex-direction:column; align-items:center; gap:12px;
   }
-  .thermo{ position:relative; overflow:hidden; width:100%; max-width:720px; padding-top:120px; margin-top:28px; }
-  .thermo iframe{ position:absolute; border:0; top:0; left:0; width:100%; height:120px; }
+  /* Campaign Progress sits on white so the Zeffy widget doesn't read as a pasted box */
+  #progress{ background:#FFFFFF; }
+  #progress .eyebrow{ color:var(--campaign-red); }
+  #progress .section-title{ color:var(--campaign-navy); }
+  #progress .progress-goal{ color:var(--campaign-navy); }
+  .thermo{
+    width:100%; max-width:720px; margin-top:28px;
+    background:#fff; border:1px solid rgba(1,47,96,.16);
+    border-radius:16px; overflow:hidden;
+    padding:22px 24px;
+    display:flex; align-items:center;
+  }
+  .thermo-frame{ position:relative; width:100%; height:120px; }
+  .thermo iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
   .btn-donate{ background:var(--campaign-navy); color:#fff; font-size:15px; padding:14px 34px; }
   .btn-donate:hover{ background:#01264D; }
   .hero-goal{
@@ -281,6 +286,23 @@
   .channel .lbl{ font-size:13px; color:var(--text-muted); margin-top:6px; }
 
   /* ---- give ---- */
+  .give-block{ margin-top:36px; }
+  .give-block > h3{ font-size:22px; color:var(--text); }
+  .give-block > p{ margin-top:8px; max-width:62ch; color:var(--text-muted); font-size:14.5px; }
+  .zeffy-embed{
+    margin-top:18px; background:#fff;
+    border:1px solid rgba(1,47,96,.16); border-radius:16px; overflow:hidden;
+  }
+  /* height is Zeffy's own suggested 450px; raise it if their form scrolls internally */
+  .zeffy-frame{ display:block; width:100%; height:450px; border:0; }
+  @media (max-width:699px){ .zeffy-frame{ height:560px; } }
+  .sponsor-pending{
+    margin-top:18px; background:var(--surface); border:1px dashed var(--border);
+    border-radius:16px; padding:24px;
+    display:flex; flex-direction:column; align-items:flex-start; gap:12px;
+  }
+  .sponsor-pending p{ margin:0; font-size:14.5px; color:var(--text-muted); }
+  .give-card h4{ margin:0; font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.02em; font-size:16px; color:var(--text); }
   .give-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:36px; }
   @media (max-width:700px){ .give-grid{ grid-template-columns:1fr; } }
   .give-card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:14px; }
@@ -294,7 +316,6 @@
   .foot-grid .mark{ font-family:'Anton'; font-size:16px; color:var(--text); }
 </style>
 
-<div class="notice">🏟️ <strong>Design mockup</strong> — a preview of a page for the fpesll.com capital campaign, not yet live. Progress numbers below are sample figures.</div>
 
 <header class="site">
   <div class="wrap nav">
@@ -400,9 +421,11 @@
     <div class="eyebrow">How We Get There</div>
     <h2 class="section-title">Campaign progress</h2>
     <div class="thermo">
-      <iframe title="Donation progress powered by Zeffy"
-              src="https://www.zeffy.com/embed/thermometer/75th-anniversary-capital-campaign"
-              allowtransparency="true"></iframe>
+      <div class="thermo-frame">
+        <iframe title="Donation progress powered by Zeffy"
+                src="https://www.zeffy.com/embed/thermometer/75th-anniversary-capital-campaign"
+                allowtransparency="true"></iframe>
+      </div>
     </div>
     <p class="progress-goal">$75,000 in 2027</p>
   </div>
@@ -413,35 +436,52 @@
     <div class="eyebrow">Give</div>
     <h2 class="section-title">Ready to sponsor or give?</h2>
     <p class="section-sub">All gifts are tax-deductible — Fox Point–East Side Little League is a registered 501(c)(3), and recognition opportunities are available at every level.</p>
-    <div class="give-card give-form">
-      <h3>Make A Donation</h3>
-      <!-- Zeffy donation form embed -->
-      <div>
-        <div data-zeffy-embed data-form-url="/embed/donation-form/75th-anniversary-capital-campaign"></div>
-        <div data-zeffy-embed-fallback style="display:none;">
-          <div style="position:relative;overflow:hidden;height:450px;width:100%;"><iframe title='Donation form powered by Zeffy' style='position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:100%' data-zeffy-embed-src='https://www.zeffy.com/embed/donation-form/75th-anniversary-capital-campaign' allowpaymentrequest allowTransparency="true"></iframe></div>
-        </div>
-        <script
-          src="https://www.zeffy.com/embed/v2/zeffy-embed.js"
-          onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){f.src=f.getAttribute('data-zeffy-embed-src');});});">
-        </script>
+
+    <div class="give-block">
+      <h3>Become a Sponsor</h3>
+      <p>Pick a level on the field above, then commit here. We will follow up to confirm how your name or logo appears on signage, at the Fox Den, and at Opening Day.</p>
+      <!-- SPONSOR FORM: paste the Zeffy sponsor form slug into BOTH places below,
+           then delete the .sponsor-pending block underneath. -->
+      <!--
+      <div class="zeffy-embed">
+        <iframe class="zeffy-frame" title="Sponsor commitment form powered by Zeffy"
+                src="https://www.zeffy.com/embed/donation-form/SPONSOR-FORM-SLUG"
+                allowpaymentrequest allowtransparency="true"></iframe>
+      </div>
+      -->
+      <div class="sponsor-pending">
+        <p>The sponsor commitment form is being set up. In the meantime, email the committee and we will send you everything you need.</p>
+        <a class="btn btn-donate" href="mailto:give@fpesll.com">Email the Campaign Committee</a>
+        <div class="fine">Katherine Dey, Chair · give@fpesll.com</div>
       </div>
     </div>
 
-    <div class="give-grid">
-      <div class="give-card">
-        <h3>Sponsor The Campaign</h3>
-        <p>Questions about sponsorship levels, recognition, or the campaign timeline — reach the campaign team directly.</p>
-        <a class="btn btn-primary" href="mailto:give@fpesll.com" style="align-self:flex-start;">Email the Campaign Committee</a>
-        <div class="fine">Katherine Dey, Chair · give@fpesll.com</div>
-      </div>
-      <div class="give-card">
-        <h3>Other Ways To Give</h3>
-        <p>Prefer to give by mail? Checks are payable to Fox Point–East Side Little League.</p>
-        <div class="fine">PO Box 603284, Providence, RI 02906</div>
-        <div class="fine">Gifts are tax-deductible — FPESLL is a registered 501(c)(3).</div>
+    <div class="give-block">
+      <h3>Donate Online</h3>
+      <p>Any amount helps, and every gift counts toward the $75,000 goal.</p>
+      <div class="zeffy-embed">
+        <iframe class="zeffy-frame" title="Donation form powered by Zeffy"
+                src="https://www.zeffy.com/embed/donation-form/75th-anniversary-capital-campaign"
+                allowpaymentrequest allowtransparency="true"></iframe>
       </div>
     </div>
+
+    <div class="give-block">
+      <h3>Other Ways to Give</h3>
+      <div class="give-grid">
+        <div class="give-card">
+          <h4>By check</h4>
+          <p>Payable to Fox Point–East Side Little League.</p>
+          <div class="fine">PO Box 603284, Providence, RI 02906</div>
+        </div>
+        <div class="give-card">
+          <h4>Questions</h4>
+          <p>Matching gifts, stock, multi-year pledges, or anything else — just ask.</p>
+          <div class="fine">give@fpesll.com</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -453,7 +493,6 @@
       <div>PO Box 603284, Providence, RI 02906</div>
     </div>
     <div>
-      <div>Katherine Dey, Chair</div>
       <div>give@fpesll.com</div>
       <div>Registered 501(c)(3) · gifts are tax-deductible</div>
     </div>
