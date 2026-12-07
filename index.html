@@ -296,6 +296,11 @@
   /* height is Zeffy's own suggested 450px; raise it if their form scrolls internally */
   .zeffy-frame{ display:block; width:100%; height:450px; border:0; }
   @media (max-width:699px){ .zeffy-frame{ height:560px; } }
+  /* sponsor commitment form and donate form side by side; stacked on narrow screens */
+  .give-pair{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; align-items:start; margin-top:36px; }
+  .give-pair > .give-block{ margin-top:0; min-width:0; }
+  @media (max-width:900px){ .give-pair{ grid-template-columns:minmax(0,1fr); gap:36px; } }
+  .zeffy-embed-script{ padding:8px; }
   .sponsor-pending{
     margin-top:18px; background:var(--surface); border:1px dashed var(--border);
     border-radius:16px; padding:24px;
@@ -437,48 +442,39 @@
     <h2 class="section-title">Ready to sponsor or give?</h2>
     <p class="section-sub">All gifts are tax-deductible — Fox Point–East Side Little League is a registered 501(c)(3), and recognition opportunities are available at every level.</p>
 
-    <div class="give-block">
-      <h3>Become a Sponsor</h3>
-      <p>Pick a level on the field above, then commit here. We will follow up to confirm how your name or logo appears on signage, at the Fox Den, and at Opening Day.</p>
-      <!-- SPONSOR FORM: paste the Zeffy sponsor form slug into BOTH places below,
-           then delete the .sponsor-pending block underneath. -->
-      <!--
-      <div class="zeffy-embed">
-        <iframe class="zeffy-frame" title="Sponsor commitment form powered by Zeffy"
-                src="https://www.zeffy.com/embed/donation-form/SPONSOR-FORM-SLUG"
-                allowpaymentrequest allowtransparency="true"></iframe>
+    <div class="give-pair">
+      <div class="give-block">
+        <h3>Become a Sponsor</h3>
+        <p>Pick a level on the field above, then commit here. We will follow up to confirm how your name or logo appears on signage, at the Fox Den, and at Opening Day.</p>
+        <div class="zeffy-embed zeffy-embed-script">
+          <div data-zeffy-embed data-form-url="/en-US/embed/newsletter-form/capital-campaign-commitment-form"></div>
+          <div data-zeffy-embed-fallback style="display:none;">
+            <div style="position:relative;overflow:hidden;height:280px;width:100%;"><iframe title='Signup form powered by Zeffy' style='position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:100%' data-zeffy-embed-src='https://www.zeffy.com/en-US/embed/newsletter-form/capital-campaign-commitment-form'  allowTransparency="true"></iframe></div>
+          </div>
+          <script
+            src="https://www.zeffy.com/embed/v2/zeffy-embed.js"
+            onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){f.src=f.getAttribute('data-zeffy-embed-src');});});">
+          </script>
+        </div>
       </div>
-      -->
-      <div class="sponsor-pending">
-        <p>The sponsor commitment form is being set up. In the meantime, email the committee and we will send you everything you need.</p>
-        <a class="btn btn-donate" href="mailto:give@fpesll.com">Email the Campaign Committee</a>
-        <div class="fine">Katherine Dey, Chair · give@fpesll.com</div>
-      </div>
-    </div>
 
-    <div class="give-block">
-      <h3>Donate Online</h3>
-      <p>Any amount helps, and every gift counts toward the $75,000 goal.</p>
-      <div class="zeffy-embed">
-        <iframe class="zeffy-frame" title="Donation form powered by Zeffy"
-                src="https://www.zeffy.com/embed/donation-form/75th-anniversary-capital-campaign"
-                allowpaymentrequest allowtransparency="true"></iframe>
+      <div class="give-block">
+        <h3>Donate Online</h3>
+        <p>Any amount helps, and every gift counts toward the $75,000 goal.</p>
+        <div class="zeffy-embed">
+          <iframe class="zeffy-frame" title="Donation form powered by Zeffy"
+                  src="https://www.zeffy.com/embed/donation-form/75th-anniversary-capital-campaign"
+                  allowpaymentrequest allowtransparency="true"></iframe>
+        </div>
       </div>
     </div>
 
     <div class="give-block">
       <h3>Other Ways to Give</h3>
-      <div class="give-grid">
-        <div class="give-card">
-          <h4>By check</h4>
-          <p>Payable to Fox Point–East Side Little League.</p>
-          <div class="fine">PO Box 603284, Providence, RI 02906</div>
-        </div>
-        <div class="give-card">
-          <h4>Questions</h4>
-          <p>Matching gifts, stock, multi-year pledges, or anything else — just ask.</p>
-          <div class="fine">give@fpesll.com</div>
-        </div>
+      <div class="give-card" style="margin-top:20px;">
+        <h4>Questions</h4>
+        <p>Matching gifts, stock, multi-year pledges, or anything else — just ask.</p>
+        <div class="fine">give@fpesll.com</div>
       </div>
     </div>
 
