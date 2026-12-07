@@ -294,13 +294,12 @@
     border:1px solid rgba(1,47,96,.16); border-radius:16px; overflow:hidden;
   }
   /* height is Zeffy's own suggested 450px; raise it if their form scrolls internally */
-  .zeffy-frame{ display:block; width:100%; height:450px; border:0; }
-  @media (max-width:699px){ .zeffy-frame{ height:560px; } }
-  /* sponsor commitment form and donate form side by side; stacked on narrow screens */
-  .give-pair{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; align-items:start; margin-top:36px; }
+  .zeffy-frame{ display:block; width:100%; height:600px; border:0; }
+  @media (max-width:699px){ .zeffy-frame{ height:640px; } }
+  /* sponsor commitment form, then donate form, stacked; forms capped so they don't stretch */
+  .give-pair{ display:flex; flex-direction:column; gap:56px; margin-top:36px; }
   .give-pair > .give-block{ margin-top:0; min-width:0; }
-  @media (max-width:900px){ .give-pair{ grid-template-columns:minmax(0,1fr); gap:36px; } }
-  .zeffy-embed-script{ padding:8px; }
+  .give-pair .zeffy-embed{ max-width:720px; }
   .sponsor-pending{
     margin-top:18px; background:var(--surface); border:1px dashed var(--border);
     border-radius:16px; padding:24px;
@@ -446,15 +445,10 @@
       <div class="give-block">
         <h3>Become a Sponsor</h3>
         <p>Pick a level on the field above, then commit here. We will follow up to confirm how your name or logo appears on signage, at the Fox Den, and at Opening Day.</p>
-        <div class="zeffy-embed zeffy-embed-script">
-          <div data-zeffy-embed data-form-url="/en-US/embed/newsletter-form/capital-campaign-commitment-form"></div>
-          <div data-zeffy-embed-fallback style="display:none;">
-            <div style="position:relative;overflow:hidden;height:280px;width:100%;"><iframe title='Signup form powered by Zeffy' style='position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:100%' data-zeffy-embed-src='https://www.zeffy.com/en-US/embed/newsletter-form/capital-campaign-commitment-form'  allowTransparency="true"></iframe></div>
-          </div>
-          <script
-            src="https://www.zeffy.com/embed/v2/zeffy-embed.js"
-            onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){f.src=f.getAttribute('data-zeffy-embed-src');});});">
-          </script>
+        <div class="zeffy-embed">
+          <iframe class="zeffy-frame" title="Sponsor commitment form powered by Zeffy"
+                  src="https://www.zeffy.com/en-US/embed/newsletter-form/capital-campaign-commitment-form"
+                  allowtransparency="true"></iframe>
         </div>
       </div>
 
