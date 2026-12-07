@@ -124,6 +124,12 @@
     letter-spacing:.13em; line-height:1.35;
     font-size:clamp(9px,1.4vw,18px);
   }
+  .hero-desc{
+    margin:clamp(6px,.7vw,10px) 0 0; max-width:46ch;
+    font-family:'Public Sans', system-ui, sans-serif; font-weight:500;
+    color:var(--campaign-navy); line-height:1.45;
+    font-size:clamp(11px,1.1vw,16px);
+  }
   /* narrow: not enough sky to hold the copy, so it sits above the field */
   @media (max-width:699px){
     .hero-lockup{
@@ -141,6 +147,7 @@
     .hero h1{ font-size:30px; }
     .hero-eyebrow{ font-size:13px; }
     .hero-tagline{ font-size:11px; }
+    .hero-desc{ font-size:13px; margin-inline:auto; }
   }
   /* the ask: Zeffy thermometer + donate */
   .hero-ask{
@@ -345,6 +352,7 @@
         <h1>75 Seasons Strong</h1>
         <div class="hero-seam"></div>
         <p class="hero-tagline">Invest in our kids. Support our community.</p>
+        <p class="hero-desc">For our 75th season, we're raising $75,000 for new batting cages, a dedicated bullpen, and field upgrades at Gano Field: building the next 75 years of Little League on the East Side.</p>
       </div>
   </div>
   <div class="stage">
